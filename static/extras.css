@@ -1,0 +1,12 @@
+/* Add-on styles for extras.js */
+.runlog { position: relative; display: flex; flex-direction: column; gap: 12px; white-space: normal; }
+.runlog > section { flex: none; white-space: pre-wrap; }
+.run { padding: 14px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; opacity: .6; }
+.run::before { content: attr(data-title); display: block; margin-bottom: 8px; font: 600 14px var(--font); }
+.run:last-of-type { opacity: 1; border-color: var(--accent); }
+
+.loader { padding: 14px 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+.loader-bar { height: 3px; margin-bottom: 10px; border-radius: 99px; background: linear-gradient(90deg, transparent, var(--accent), var(--accent-2), transparent) 0 0 / 50% 100% repeat-x; animation: sweep 1.4s linear infinite; }
+.screen:has(.loader:not([hidden])) .runlog { height: 430px; }
+.screen:has(.loader:not([hidden])) .loader { height: 90px; overflow: hidden; }
+@keyframes sweep { to { background-position: 200% 0; } }
